@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-3790654186148741">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+  <title>QR Code Error Correction Levels L, M, Q, H Explained | Qrko</title>
+  <meta name="description" content="What QR code error correction actually does, how much damage each level (L, M, Q, H) survives, and which level to pick for screens, print, logos and outdoor use.">
+  <link rel="canonical" href="https://qrko.net/guides/qr-code-error-correction-levels">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:title" content="QR Code Error Correction Levels L, M, Q, H Explained">
+  <meta property="og:description" content="What QR code error correction actually does, how much damage each level (L, M, Q, H) survives, and which level to pick for screens, print, logos and outdoor use.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qrko.net/guides/qr-code-error-correction-levels">
+  <meta property="og:site_name" content="Qrko">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://qrko.net/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QR Code Error Correction Levels L, M, Q, H Explained">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "QR code error correction levels: L, M, Q and H explained", "description": "What QR code error correction actually does, how much damage each level (L, M, Q, H) survives, and which level to pick for screens, print, logos and outdoor use.", "url": "https://qrko.net/guides/qr-code-error-correction-levels", "mainEntityOfPage": "https://qrko.net/guides/qr-code-error-correction-levels", "inLanguage": "en", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://qrko.net/icon-512.png", "author": {"@type": "Person", "name": "Matúš Šturdík", "url": "https://qrko.net/about"}, "publisher": {"@type": "Organization", "name": "Qrko", "url": "https://qrko.net/", "logo": {"@type": "ImageObject", "url": "https://qrko.net/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrko.net/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrko.net/guides"}, {"@type": "ListItem", "position": 3, "name": "QR code error correction levels: L, M, Q and H explained", "item": "https://qrko.net/guides/qr-code-error-correction-levels"}]}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261207">
+
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="36" height="36" alt="Qrko logo" decoding="async">
+        <span>
+          <span class="brand-name">Qrko</span>
+          <span class="brand-note">Free QR code generator</span>
+        </span>
+      </a>
+      <div class="masthead-right">
+      <nav aria-label="Generator">
+        <a href="/">Generator</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/barcodes">Barcodes</a>
+        <a href="/qr-reader">QR reader</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page shell">
+      <p class="guide-back"><a href="/guides">&larr; Back to guides</a></p>
+      <h1>QR code error correction levels: L, M, Q and H explained</h1>
+      <p class="hero-lead guide-lead">Every QR code carries spare data that lets it survive scratches, dirt and logos. How much spare data it carries is a choice, and it is a trade-off.</p>
+      <p class="guide-meta">By <a href="/about#author">Matúš Šturdík</a> · Updated <time datetime="2026-12-07">7 December 2026</time></p>
+      <div class="prose">
+<p>A QR code is not just a picture of your link. Alongside the data itself, it stores extra information calculated from that data, so a scanner can rebuild the original even when part of the pattern is missing or misread. This is called <strong>error correction</strong>, and the QR code standard (ISO/IEC 18004) defines four levels of it.</p>
+<p>Understanding the levels helps you avoid two common mistakes: a code that is denser than it needs to be, and a code with a logo that has no safety margin left.</p>
+
+<h2>The four levels at a glance</h2>
+<table>
+<thead><tr><th>Level</th><th>Approximate damage it can recover</th><th>Typical use</th></tr></thead>
+<tbody>
+<tr><td><strong>L</strong> (Low)</td><td>about 7% of the code</td><td>Codes shown on screens, very long content</td></tr>
+<tr><td><strong>M</strong> (Medium)</td><td>about 15%</td><td>The everyday default for print and screen</td></tr>
+<tr><td><strong>Q</strong> (Quartile)</td><td>about 25%</td><td>Industrial labels, outdoor signs, rough surfaces</td></tr>
+<tr><td><strong>H</strong> (High)</td><td>about 30%</td><td>Codes with a logo in the centre, harsh conditions</td></tr>
+</tbody>
+</table>
+<p>The percentages refer to the share of <em>codewords</em> (blocks of eight modules) that may be wrong or missing. They are a ceiling, not a guarantee: damage in the wrong place, such as one of the three large corner squares, can make a code unreadable well before that limit is reached.</p>
+
+<h2>How the spare data works</h2>
+<p>QR codes use Reed–Solomon error correction, the same family of mathematics that lets a scratched CD keep playing. The data is split into blocks, and for each block the encoder calculates a set of check codewords. When a scanner reads the code, it compares the data with the check codewords. If some do not match, it can work out which codewords are wrong and what they should have been, as long as the number of errors stays within what that level allows.</p>
+<p>In practice, this means a code still scans when:</p>
+<ul>
+<li>a sticker has been scuffed or partly peeled off,</li>
+<li>a reflection on glossy paper hides a patch of the pattern,</li>
+<li>the printer left a streak or a few modules bled into each other,</li>
+<li>a logo deliberately covers part of the centre.</li>
+</ul>
+
+<h2>The cost: more modules for the same content</h2>
+<p>Error correction is not free. The check codewords take up space, so the same link needs more modules at a higher level. More modules in the same printed area means smaller modules, and smaller modules are harder for a phone camera to resolve from a distance.</p>
+<p>Here is how many characters of ordinary text (byte mode) fit into a few common QR code sizes:</p>
+<table>
+<thead><tr><th>Version (grid)</th><th>L</th><th>M</th><th>Q</th><th>H</th></tr></thead>
+<tbody>
+<tr><td>1 (21 × 21)</td><td>17</td><td>14</td><td>11</td><td>7</td></tr>
+<tr><td>2 (25 × 25)</td><td>32</td><td>26</td><td>20</td><td>14</td></tr>
+<tr><td>3 (29 × 29)</td><td>53</td><td>42</td><td>32</td><td>24</td></tr>
+<tr><td>4 (33 × 33)</td><td>78</td><td>62</td><td>46</td><td>34</td></tr>
+<tr><td>5 (37 × 37)</td><td>106</td><td>84</td><td>60</td><td>44</td></tr>
+<tr><td>10 (57 × 57)</td><td>271</td><td>213</td><td>151</td><td>119</td></tr>
+</tbody>
+</table>
+<p>Take a 40-character link. At level L it fits into version 3, a 29 × 29 grid. At level H it needs version 5, a 37 × 37 grid. Printed at the same 2 cm width, each module of the H code is about a fifth smaller. On a business card that difference can decide whether an older phone focuses on the code at all.</p>
+
+<h2>Which level to choose</h2>
+<h3>Screens, slides and websites: L or M</h3>
+<p>A code on a screen is not going to get dirty or scratched. Level L or M keeps the pattern as coarse as possible, which helps when someone scans it from the back of a room. M is a sensible default because it also tolerates moiré and glare from monitors.</p>
+<h3>Ordinary print: M</h3>
+<p>Flyers, menus, posters and business cards printed on decent paper work well with M. It recovers from minor printing defects without making the code noticeably denser. This is the level our <a href="/">QR code generator</a> uses when you do not add a logo.</p>
+<h3>Outdoor, industrial or handled surfaces: Q</h3>
+<p>Codes on equipment, parcels, garden signs or anything that gets touched, rained on or rubbed benefit from Q. If you choose Q, compensate by printing the code a little larger.</p>
+<h3>A logo in the centre: H</h3>
+<p>A logo works by deliberately destroying the modules underneath it and relying on error correction to fill them back in. That only makes sense at level H, and even then the logo should cover far less than 30% of the code so there is still a margin for real-world damage. Our generator switches to H automatically when you add a logo, keeps the logo to roughly 30% of the code's <em>width</em> (which is under 10% of its area) and clears the modules behind it instead of drawing the logo over them. The <a href="/guides/qr-code-with-logo">guide to QR codes with a logo</a> covers the details.</p>
+
+<h2>Common misconceptions</h2>
+<ul>
+<li><strong>“H is always better.”</strong> Not for a plain code. Higher error correction makes the code denser, which can make it <em>harder</em> to scan at small sizes. Choose H only when you expect damage or cover part of the code.</li>
+<li><strong>“Error correction fixes a missing quiet zone.”</strong> It does not. The blank margin around the code is needed to find the code in the first place; error correction only helps once the code has been found. See <a href="/guides/qr-codes-for-print">preparing QR codes for print</a>.</li>
+<li><strong>“Error correction protects against a wrong link.”</strong> It only guarantees that the scanner reads exactly what was encoded. If you typed the address wrong, the code will faithfully deliver the wrong address.</li>
+<li><strong>“The corner squares are covered by error correction.”</strong> The three finder patterns and the timing lines are not data, so error correction cannot rebuild them. Never put a logo, sticker or design element over them.</li>
+</ul>
+
+<h2>How to check the level of an existing code</h2>
+<p>The level is stored in the code itself, in two small strips of format information next to the top-left finder pattern. Most phone scanners do not display it, but you can estimate it: if a short link produced an unusually dense code, it was probably made at Q or H. To see what a code contains, use our <a href="/qr-reader">QR code reader</a>; if the code is failing, work through <a href="/guides/why-qr-codes-stop-working">why a QR code is not working</a>.</p>
+
+<h2>Summary</h2>
+<ul>
+<li>Use <strong>M</strong> for almost everything.</li>
+<li>Use <strong>L</strong> only for long content shown on screens.</li>
+<li>Use <strong>Q</strong> for rough environments, and print slightly larger.</li>
+<li>Use <strong>H</strong> when a logo covers the centre, and keep the logo small.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I change the error correction level of a code that is already printed?</h3>
+<p>No. The level is fixed when the code is generated. To change it, generate a new code and replace the printed one.</p>
+<h3>Does a higher level make the code scan faster?</h3>
+<p>No. Scanning speed depends mostly on module size, contrast and light. A higher level only helps when part of the code is damaged or covered; otherwise the denser pattern can make it slightly slower.</p>
+<h3>Which level do most generators use by default?</h3>
+<p>Most use M, which is a good balance between robustness and size. Some switch to H automatically when you add a logo, as our generator does.</p>
+<h3>Is level H enough for a large logo?</h3>
+<p>Only up to a point. Level H recovers about 30% of the data in the best case. A logo that covers a large share of the code leaves no margin for dirt, glare or blur, so keep it to roughly 20–30% of the code width.</p>
+      </div>
+
+
+      <aside class="guide-more" aria-labelledby="more-qr-code-error-correction-levels">
+        <h2 id="more-qr-code-error-correction-levels">More guides</h2>
+        <ul>
+          <li><a href="/guides/wifi-qr-code-for-cafes">Wi-Fi QR code for a café or guest house</a></li>
+          <li><a href="/guides/qr-code-for-business-cards">QR code for business cards</a></li>
+          <li><a href="/guides/qr-codes-for-print">Preparing QR codes for print</a></li>
+          <li><a href="/guides/why-qr-codes-stop-working">Why a QR code is not working</a></li>
+          <li><a href="/guides/static-vs-dynamic-qr-codes">Static vs dynamic QR codes</a></li>
+          <li><a href="/guides/how-to-scan-a-qr-code">How to scan a QR code</a></li>
+          <li><a href="/guides/qr-code-scams-and-safety">QR code scams and how to spot them</a></li>
+          <li><a href="/guides">All guides &rarr;</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/logo.svg" width="36" height="36" alt="" decoding="async">
+            <span class="brand-name">Qrko</span>
+          </a>
+          <p>A simple, free tool for creating QR codes for links, text, Wi-Fi networks and business cards.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h2>Tool</h2>
+            <ul>
+              <li><a href="/">Generator</a></li>
+              <li><a href="/guides">Guides</a></li>
+              <li><a href="/barcodes">Barcodes</a></li>
+              <li><a href="/qr-reader">QR reader</a></li>
+              <li><a href="/#faq-title">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Project</h2>
+            <ul>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> Qrko</span>
+        <span>Made in Slovakia</span>
+        <span class="site-version">v2.3</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js?v=20261024" defer></script>
+  <script src="/banner.js?v=20261127" defer></script>
+  <script src="/analytics.js?v=20261024" defer></script>
+</body>
+</html>

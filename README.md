@@ -1,4 +1,4 @@
-# qrko.net — kompletný balík (v2.2, len angličtina, priamo v koreni)
+# qrko.net — kompletný balík (v2.3, len angličtina, priamo v koreni)
 
 ## Repo a nasadenie
 Web beží na HostCreators. Súbory webu sú priamo v koreni repa (od 27. 11. 2026,
@@ -18,7 +18,7 @@ qrko.net, qrko.net/guides, qrko.net/privacy ... (bez /en).
 /barcodes.html       generátor čiarových kódov (EAN-13, UPC-A, CODE128)
 /qr-reader.html      čítačka QR kódov z obrázka (nové vo v2.1)
 /guides.html         rozcestník návodov
-/guides/*.html       8 návodov
+/guides/*.html       16 návodov (QR aj čiarové kódy)
 /about.html, /contact.html, /privacy.html, /cookies.html
 /404.html            vlastná chybová stránka (zobrazí sa aj pri 410)
 /script.js           generátor QR kódov
@@ -28,7 +28,7 @@ qrko.net, qrko.net/guides, qrko.net/privacy ... (bez /en).
 /contact.js          kontaktný formulár (odosiela na /odoslat.php)
 /odoslat.php         spracovanie formulára: pošle e-mail na info@qrko.net
 /analytics.js        Cloudflare Web Analytics (token vyplnený)
-/sitemap.xml         16 adries (bez hreflang)
+/sitemap.xml         24 adries (bez hreflang)
 /llms.txt, /robots.txt, /ads.txt, /style.css, logo, favicony,
 /qrcode.min.js, /site.webmanifest
 

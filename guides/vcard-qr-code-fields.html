@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-3790654186148741">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+  <title>vCard QR Code: Which Contact Fields to Include and Why | Qrko</title>
+  <meta name="description" content="What a vCard QR code actually contains, which fields iPhone and Android save, how many fields fit before the code gets too dense, and common mistakes with names and phone numbers.">
+  <link rel="canonical" href="https://qrko.net/guides/vcard-qr-code-fields">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:title" content="vCard QR Code: Which Contact Fields to Include and Why">
+  <meta property="og:description" content="What a vCard QR code actually contains, which fields iPhone and Android save, how many fields fit before the code gets too dense, and common mistakes with names and phone numbers.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qrko.net/guides/vcard-qr-code-fields">
+  <meta property="og:site_name" content="Qrko">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://qrko.net/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="vCard QR Code: Which Contact Fields to Include and Why">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "vCard QR codes: which contact fields to include", "description": "What a vCard QR code actually contains, which fields iPhone and Android save, how many fields fit before the code gets too dense, and common mistakes with names and phone numbers.", "url": "https://qrko.net/guides/vcard-qr-code-fields", "mainEntityOfPage": "https://qrko.net/guides/vcard-qr-code-fields", "inLanguage": "en", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://qrko.net/icon-512.png", "author": {"@type": "Person", "name": "Matúš Šturdík", "url": "https://qrko.net/about"}, "publisher": {"@type": "Organization", "name": "Qrko", "url": "https://qrko.net/", "logo": {"@type": "ImageObject", "url": "https://qrko.net/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrko.net/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrko.net/guides"}, {"@type": "ListItem", "position": 3, "name": "vCard QR codes: which contact fields to include", "item": "https://qrko.net/guides/vcard-qr-code-fields"}]}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261207">
+
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="36" height="36" alt="Qrko logo" decoding="async">
+        <span>
+          <span class="brand-name">Qrko</span>
+          <span class="brand-note">Free QR code generator</span>
+        </span>
+      </a>
+      <div class="masthead-right">
+      <nav aria-label="Generator">
+        <a href="/">Generator</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/barcodes">Barcodes</a>
+        <a href="/qr-reader">QR reader</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page shell">
+      <p class="guide-back"><a href="/guides">&larr; Back to guides</a></p>
+      <h1>vCard QR codes: which contact fields to include</h1>
+      <p class="hero-lead guide-lead">A vCard QR code saves your contact details with one scan. Choosing the right fields keeps the code small and the saved contact tidy.</p>
+      <p class="guide-meta">By <a href="/about#author">Matúš Šturdík</a> · Updated <time datetime="2026-12-07">7 December 2026</time></p>
+      <div class="prose">
+<p>A contact QR code stores your details in <strong>vCard</strong> format, the same plain-text format phones and email programs use to exchange contacts. When someone scans the code, their phone recognises the format and offers to create a new contact. Nothing is looked up online; everything is inside the code.</p>
+
+<h2>What the code contains</h2>
+<p>Here is a typical vCard of the kind our <a href="/">QR code generator</a> creates:</p>
+<pre><code>BEGIN:VCARD
+VERSION:3.0
+N:Novak;Jana;;;
+FN:Jana Novak
+ORG:Green Leaf Studio
+TITLE:Designer
+TEL;TYPE=CELL:+421 900 123 456
+EMAIL;TYPE=INTERNET:jana@example.com
+URL:https://example.com
+END:VCARD</code></pre>
+<p>Each line is one field. The order rarely matters, but some fields are interpreted differently by different phones, which is why the choice matters.</p>
+
+<h2>The fields and what they do</h2>
+<table>
+<thead><tr><th>Field</th><th>Meaning</th><th>Include?</th></tr></thead>
+<tbody>
+<tr><td><code>N</code></td><td>Structured name: surname; first name; middle; prefix; suffix</td><td>Always. Some phones refuse to save a contact without it.</td></tr>
+<tr><td><code>FN</code></td><td>Display name as it should appear</td><td>Always. Required by the vCard 3.0 standard.</td></tr>
+<tr><td><code>TEL</code></td><td>Phone number, with a type such as CELL or WORK</td><td>Yes, in international format.</td></tr>
+<tr><td><code>EMAIL</code></td><td>Email address</td><td>Yes.</td></tr>
+<tr><td><code>ORG</code></td><td>Company or organisation</td><td>If relevant. Helps people find you later.</td></tr>
+<tr><td><code>TITLE</code></td><td>Job title</td><td>Optional.</td></tr>
+<tr><td><code>URL</code></td><td>Website</td><td>Yes, if you have one. It can hold everything that does not fit.</td></tr>
+<tr><td><code>ADR</code></td><td>Postal address</td><td>Only if people really need it. It adds a lot of length.</td></tr>
+<tr><td><code>PHOTO</code></td><td>Profile picture</td><td>No. An embedded photo is far too large for a QR code.</td></tr>
+</tbody>
+</table>
+
+<h2>Getting the name right</h2>
+<p>The <code>N</code> field separates surname and first name with a semicolon. If it is filled in the wrong order, the contact ends up sorted under the first name, or displayed as “Novak Jana”. Our generator takes the last word of the name as the surname and the rest as first names, which works for most names. If your surname has several words, check the preview on a phone before printing.</p>
+
+<h2>Phone numbers: always international format</h2>
+<p>Write the number with the country code: <code>+421 900 123 456</code> or <code>+44 20 7946 0000</code>. A local number without a country code only works for people in your own country. Spaces are fine and make the number easier to check; avoid brackets and letters.</p>
+
+<h2>Special characters</h2>
+<p>Commas, semicolons and backslashes have special meaning in vCard, so they must be escaped in the code. A good generator does this automatically. Accented letters (á, š, ü) are stored as UTF-8 and are saved correctly by current iPhone and Android phones, though they make the code slightly larger.</p>
+
+<h2>How much fits before the code gets too dense</h2>
+<p>A vCard with name, company, phone, email and website comes to roughly 150–200 characters. That produces a code of about 49 × 49 to 57 × 57 modules, which still scans well at 2.5 cm on a business card. Adding a full postal address, a second phone and a long job title can push it past 300 characters, and the code becomes noticeably harder to scan at card size. The <a href="/guides/how-much-data-fits-in-a-qr-code">guide to QR code capacity</a> has a full table.</p>
+<p>A simple rule: include what someone needs to <em>contact</em> you, and put the rest on your website.</p>
+
+<h2>vCard or a link to a profile page?</h2>
+<ul>
+<li><strong>vCard QR code:</strong> works offline, saves the contact directly, nothing to maintain. But if your number changes, printed cards are out of date.</li>
+<li><strong>Link to a web page:</strong> smaller code and the page can be updated, but people have to save the contact themselves and the page must stay online.</li>
+</ul>
+<p>For printed business cards, the vCard is usually the better experience, as described in the <a href="/guides/qr-code-for-business-cards">business card guide</a>.</p>
+
+<h2>MECARD: the shorter alternative</h2>
+<p>Some generators use the older <strong>MECARD</strong> format (<code>MECARD:N:Novak,Jana;TEL:...;;</code>). It is shorter but supports fewer fields, and support varies more between phones. vCard 3.0 is the safer, more widely supported choice.</p>
+
+<h2>Test before printing</h2>
+<ol>
+<li>Scan the code with an iPhone and an Android phone.</li>
+<li>Check that the name is in the right order and the contact is sorted correctly.</li>
+<li>Tap the phone number and email to make sure they work.</li>
+<li>If you want to see the raw content, open a photo of the code in our <a href="/qr-reader">QR code reader</a>, which recognises vCards and shows each field.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I add social media profiles to a vCard QR code?</h3>
+<p>vCard 3.0 has no standard field for most social networks, and phones handle the unofficial ones inconsistently. Add your main profile as the website, or link to a page that lists them all.</p>
+<h3>Does a vCard QR code work on both iPhone and Android?</h3>
+<p>Yes. Both recognise vCard 3.0 from the built-in camera and offer to create a new contact.</p>
+<h3>What if my phone number changes?</h3>
+<p>The printed code will keep saving the old number, because the details are stored in the code itself. You will need to generate and print a new code.</p>
+<h3>Is my contact information stored anywhere when I create the code?</h3>
+<p>Not on this site. The code is generated in your browser and your details are never sent to a server.</p>
+      </div>
+
+
+      <aside class="guide-more" aria-labelledby="more-vcard-qr-code-fields">
+        <h2 id="more-vcard-qr-code-fields">More guides</h2>
+        <ul>
+          <li><a href="/guides/wifi-qr-code-for-cafes">Wi-Fi QR code for a café or guest house</a></li>
+          <li><a href="/guides/qr-code-for-business-cards">QR code for business cards</a></li>
+          <li><a href="/guides/qr-codes-for-print">Preparing QR codes for print</a></li>
+          <li><a href="/guides/why-qr-codes-stop-working">Why a QR code is not working</a></li>
+          <li><a href="/guides/static-vs-dynamic-qr-codes">Static vs dynamic QR codes</a></li>
+          <li><a href="/guides/how-to-scan-a-qr-code">How to scan a QR code</a></li>
+          <li><a href="/guides/qr-code-scams-and-safety">QR code scams and how to spot them</a></li>
+          <li><a href="/guides">All guides &rarr;</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/logo.svg" width="36" height="36" alt="" decoding="async">
+            <span class="brand-name">Qrko</span>
+          </a>
+          <p>A simple, free tool for creating QR codes for links, text, Wi-Fi networks and business cards.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h2>Tool</h2>
+            <ul>
+              <li><a href="/">Generator</a></li>
+              <li><a href="/guides">Guides</a></li>
+              <li><a href="/barcodes">Barcodes</a></li>
+              <li><a href="/qr-reader">QR reader</a></li>
+              <li><a href="/#faq-title">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Project</h2>
+            <ul>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> Qrko</span>
+        <span>Made in Slovakia</span>
+        <span class="site-version">v2.3</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js?v=20261024" defer></script>
+  <script src="/banner.js?v=20261127" defer></script>
+  <script src="/analytics.js?v=20261024" defer></script>
+</body>
+</html>
