@@ -8,7 +8,7 @@ A static (not dynamic) QR code generator with no account and no expiry on the co
 - [QR code generator](https://qrko.net/): Create a QR code for a link, text, Wi-Fi network or business card, optionally with your logo in the centre, and download it as a PNG or SVG.
 - [Barcode generator](https://qrko.net/barcodes): Create an EAN-13, UPC-A or CODE128 barcode and download it as a PNG.
 - [QR code reader](https://qrko.net/qr-reader): Read a QR code from a dropped, uploaded or pasted image. The image is processed in the browser and never uploaded.
-- [About](https://qrko.net/about): Why the tool exists, how it works and who operates it.
+- [About](https://qrko.net/about): Why the tool exists, how it works, who operates it and how the guides are written.
 - [Contact](https://qrko.net/contact): Contact form and the operator's email address.
 
 ## Guides
@@ -21,7 +21,15 @@ A static (not dynamic) QR code generator with no account and no expiry on the co
 - [EAN-13, UPC-A or CODE128 — which to choose](https://qrko.net/guides/ean-upc-code128-which-to-choose): Choosing a barcode type based on your use case.
 - [Barcode check digit explained](https://qrko.net/guides/barcode-check-digit-explained): What a check digit is and how it's calculated.
 - [How to get a barcode for your product](https://qrko.net/guides/how-to-get-an-official-ean-barcode): Getting a GS1-registered EAN-13 or UPC-A number, assigning it per product variant and creating the barcode image.
+- [Error correction levels L, M, Q and H](https://qrko.net/guides/qr-code-error-correction-levels): What levels L, M, Q and H recover and which to choose.
+- [How much data fits in a QR code](https://qrko.net/guides/how-much-data-fits-in-a-qr-code): QR code capacity by mode and version, and practical limits for printed codes.
+- [Adding a logo to a QR code](https://qrko.net/guides/qr-code-with-logo): How large a centre logo can be and how to keep the code scannable.
+- [QR code scams and how to spot them](https://qrko.net/guides/qr-code-scams-and-safety): How QR code phishing (quishing) works and how to spot a malicious code.
+- [QR code menus for restaurants](https://qrko.net/guides/qr-code-menu-for-restaurants): Setting up and placing a QR code menu in a restaurant or café.
+- [How to scan a QR code](https://qrko.net/guides/how-to-scan-a-qr-code): Scanning on iPhone, Android, from a screenshot and on a computer.
+- [vCard QR codes: which fields to include](https://qrko.net/guides/vcard-qr-code-fields): Which vCard contact fields to include and how they are saved.
+- [Barcode size and print requirements](https://qrko.net/guides/barcode-size-and-print-requirements): EAN-13/UPC-A size, magnification, quiet zones and colour rules.
 
 ## Legal
 - [Privacy policy](https://qrko.net/privacy): What data the site processes and its legal basis.
-- [Cookies](https://qrko.net/cookies): Overview of cookies used and the advertising network.
+- [Cookies](https://qrko.net/cookies): Overview of cookies used on the site.

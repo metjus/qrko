@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-3790654186148741">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+  <title>QR Code with Logo: How Big Can the Logo Be? | Qrko</title>
+  <meta name="description" content="How a logo in the middle of a QR code works, how large it can safely be, which error correction level it needs, and how to test the result before printing.">
+  <link rel="canonical" href="https://qrko.net/guides/qr-code-with-logo">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:title" content="QR Code with Logo: How Big Can the Logo Be?">
+  <meta property="og:description" content="How a logo in the middle of a QR code works, how large it can safely be, which error correction level it needs, and how to test the result before printing.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qrko.net/guides/qr-code-with-logo">
+  <meta property="og:site_name" content="Qrko">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://qrko.net/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="QR Code with Logo: How Big Can the Logo Be?">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Adding a logo to a QR code without breaking it", "description": "How a logo in the middle of a QR code works, how large it can safely be, which error correction level it needs, and how to test the result before printing.", "url": "https://qrko.net/guides/qr-code-with-logo", "mainEntityOfPage": "https://qrko.net/guides/qr-code-with-logo", "inLanguage": "en", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://qrko.net/icon-512.png", "author": {"@type": "Person", "name": "Matúš Šturdík", "url": "https://qrko.net/about"}, "publisher": {"@type": "Organization", "name": "Qrko", "url": "https://qrko.net/", "logo": {"@type": "ImageObject", "url": "https://qrko.net/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrko.net/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrko.net/guides"}, {"@type": "ListItem", "position": 3, "name": "Adding a logo to a QR code without breaking it", "item": "https://qrko.net/guides/qr-code-with-logo"}]}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261207">
+
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="36" height="36" alt="Qrko logo" decoding="async">
+        <span>
+          <span class="brand-name">Qrko</span>
+          <span class="brand-note">Free QR code generator</span>
+        </span>
+      </a>
+      <div class="masthead-right">
+      <nav aria-label="Generator">
+        <a href="/">Generator</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/barcodes">Barcodes</a>
+        <a href="/qr-reader">QR reader</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page shell">
+      <p class="guide-back"><a href="/guides">&larr; Back to guides</a></p>
+      <h1>Adding a logo to a QR code without breaking it</h1>
+      <p class="hero-lead guide-lead">A logo in the centre makes a QR code recognisable at a glance. Done carelessly, it is also the fastest way to make a code unreadable.</p>
+      <p class="guide-meta">By <a href="/about#author">Matúš Šturdík</a> · Updated <time datetime="2026-12-07">7 December 2026</time></p>
+      <div class="prose">
+<p>Branded QR codes are everywhere: on packaging, restaurant tables, event badges. A small logo in the middle tells people what they are about to open, which can make them more willing to scan. But a QR code has no “empty” space reserved for decoration. Anything you place on top of it hides real data. This guide explains why it still works, and where the limits are.</p>
+
+<h2>Why a code with a logo can still scan</h2>
+<p>Every QR code stores extra error correction data that lets a scanner reconstruct missing or damaged parts. At the highest level, H, roughly 30% of the data codewords can be lost and the code still decodes. A logo works by deliberately “damaging” the centre and letting error correction repair it. The <a href="/guides/qr-code-error-correction-levels">guide to error correction levels</a> explains the mechanism in more detail.</p>
+<p>Two things follow from this:</p>
+<ul>
+<li>A code with a logo should be generated at <strong>level H</strong>. At level M, a logo of the same size can wipe out more data than can be recovered.</li>
+<li>The logo uses up the safety margin. A scratch, a reflection or a slightly blurry print that a plain code would shrug off may now be enough to break it.</li>
+</ul>
+
+<h2>How large can the logo be?</h2>
+<p>The 30% figure is a limit on data, not on area, and it is the absolute ceiling. In practice:</p>
+<table>
+<thead><tr><th>Logo width (share of code width)</th><th>Share of code area</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Up to 20%</td><td>about 4%</td><td>Very safe, even on small prints</td></tr>
+<tr><td>20–30%</td><td>4–9%</td><td>Safe at level H, the usual sweet spot</td></tr>
+<tr><td>30–40%</td><td>9–16%</td><td>Risky; test carefully on several phones</td></tr>
+<tr><td>Over 40%</td><td>over 16%</td><td>Likely to fail, especially when worn or glossy</td></tr>
+</tbody>
+</table>
+<p>Our <a href="/">QR code generator</a> sizes the logo area to about 30% of the code width, rounded so the cleared square lines up with whole modules. That stays well inside the recoverable range while keeping the logo clearly visible.</p>
+
+<h2>Clear the modules, do not paste over them</h2>
+<p>There are two ways to put a logo in a code. The careless way is to paste an image over a finished code in a design program. Half-covered modules then confuse the scanner: they are neither clearly dark nor clearly light. The better way is to leave a clean, square area in the centre free of modules and place the logo inside it, with a little white padding around the image. Our generator does the latter for both PNG and SVG downloads.</p>
+<p>If your designer insists on adding the logo in their own software, ask them to:</p>
+<ul>
+<li>start from a code generated at level H,</li>
+<li>place the logo exactly in the centre, aligned to the module grid,</li>
+<li>give the logo a solid white or light background with some padding,</li>
+<li>keep it within the 20–30% width range.</li>
+</ul>
+
+<h2>Places a logo must never go</h2>
+<ul>
+<li><strong>The three large corner squares</strong> (finder patterns). These tell the scanner where the code is and how it is rotated. They are not data, so error correction cannot rebuild them.</li>
+<li><strong>The smaller alignment square</strong> near the bottom-right corner in codes of version 2 and above. It helps correct perspective when the code is photographed at an angle.</li>
+<li><strong>The quiet zone</strong>, the blank margin around the code. A logo that sticks out of the code into the margin can stop the scanner finding the code at all.</li>
+</ul>
+
+<h2>Choosing a logo image</h2>
+<ul>
+<li><strong>Simple shapes work best.</strong> An icon or monogram reads better at 1–2 cm than a full wordmark.</li>
+<li><strong>Use a transparent PNG or an SVG</strong>, so the logo sits cleanly on the white padding instead of bringing its own coloured rectangle.</li>
+<li><strong>Avoid a logo that looks like modules.</strong> Square, black-and-white pixel-style logos can be mistaken for data.</li>
+<li><strong>Prefer high-contrast colours.</strong> The logo itself does not need contrast to scan, but a muddy logo just looks like damage.</li>
+</ul>
+
+<h2>Size the whole code a little larger</h2>
+<p>A code at level H is denser than the same content at level M, and the logo takes part of it. Compensate by printing slightly larger than you would a plain code: if a plain code works at 2 cm on a business card, aim for 2.5 cm with a logo. The minimum sizes for different print formats are listed in <a href="/guides/qr-codes-for-print">preparing QR codes for print</a>. Keeping the content short also helps a lot; see <a href="/guides/how-much-data-fits-in-a-qr-code">how much data fits in a QR code</a>.</p>
+
+<h2>Testing before you print</h2>
+<p>A code with a logo should always be tested, and not only on your own phone:</p>
+<ol>
+<li>Scan it from the screen with at least two different phones, ideally one older model.</li>
+<li>Print a proof at the final size and on the final paper, then scan it in ordinary room light, not under a desk lamp.</li>
+<li>Try scanning from the realistic distance, at a slight angle.</li>
+<li>Check that the link opens the right page, not just that the code is recognised.</li>
+</ol>
+<p>You can also photograph the printed proof and open the picture in our <a href="/qr-reader">QR code reader</a> to confirm exactly what it contains.</p>
+
+<h2>Summary</h2>
+<ul>
+<li>Use error correction level H for any code with a logo.</li>
+<li>Keep the logo to about 20–30% of the code's width, centred, on a white background.</li>
+<li>Never cover the corner squares or the quiet zone.</li>
+<li>Print a little larger and always test a printed proof.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I use a coloured QR code together with a logo?</h3>
+<p>Yes, as long as the modules stay much darker than the background. Dark blue or dark green on white is fine; a light colour on white or any light-on-dark design is not.</p>
+<h3>Why does my logo look blurry in the downloaded PNG?</h3>
+<p>The logo is scaled to the cleared area. Upload a sharp, reasonably large image, or use the SVG download, which keeps the logo as you provided it and stays sharp at any print size.</p>
+<h3>Will a logo make the code stop working after a while?</h3>
+<p>No. A static code never expires. But a code with a logo has less tolerance for physical wear, so a sticker that gets scratched may fail sooner than a plain code would.</p>
+<h3>Does a logo affect what the code contains?</h3>
+<p>No. The content is exactly the same; the logo only covers modules that error correction rebuilds when the code is read.</p>
+      </div>
+
+
+      <aside class="guide-more" aria-labelledby="more-qr-code-with-logo">
+        <h2 id="more-qr-code-with-logo">More guides</h2>
+        <ul>
+          <li><a href="/guides/wifi-qr-code-for-cafes">Wi-Fi QR code for a café or guest house</a></li>
+          <li><a href="/guides/qr-code-for-business-cards">QR code for business cards</a></li>
+          <li><a href="/guides/qr-codes-for-print">Preparing QR codes for print</a></li>
+          <li><a href="/guides/why-qr-codes-stop-working">Why a QR code is not working</a></li>
+          <li><a href="/guides/static-vs-dynamic-qr-codes">Static vs dynamic QR codes</a></li>
+          <li><a href="/guides/how-to-scan-a-qr-code">How to scan a QR code</a></li>
+          <li><a href="/guides/qr-code-scams-and-safety">QR code scams and how to spot them</a></li>
+          <li><a href="/guides">All guides &rarr;</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/logo.svg" width="36" height="36" alt="" decoding="async">
+            <span class="brand-name">Qrko</span>
+          </a>
+          <p>A simple, free tool for creating QR codes for links, text, Wi-Fi networks and business cards.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h2>Tool</h2>
+            <ul>
+              <li><a href="/">Generator</a></li>
+              <li><a href="/guides">Guides</a></li>
+              <li><a href="/barcodes">Barcodes</a></li>
+              <li><a href="/qr-reader">QR reader</a></li>
+              <li><a href="/#faq-title">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Project</h2>
+            <ul>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> Qrko</span>
+        <span>Made in Slovakia</span>
+        <span class="site-version">v2.3</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js?v=20261024" defer></script>
+  <script src="/banner.js?v=20261127" defer></script>
+  <script src="/analytics.js?v=20261024" defer></script>
+</body>
+</html>

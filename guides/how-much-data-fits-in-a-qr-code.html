@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-3790654186148741">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0b0d12">
+  <title>How Much Data Can a QR Code Hold? Capacity and Limits | Qrko</title>
+  <meta name="description" content="The real capacity of a QR code in digits, letters and bytes, why shorter content scans better, and practical limits for links, Wi-Fi, vCards and plain text.">
+  <link rel="canonical" href="https://qrko.net/guides/how-much-data-fits-in-a-qr-code">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:title" content="How Much Data Can a QR Code Hold? Capacity and Limits">
+  <meta property="og:description" content="The real capacity of a QR code in digits, letters and bytes, why shorter content scans better, and practical limits for links, Wi-Fi, vCards and plain text.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://qrko.net/guides/how-much-data-fits-in-a-qr-code">
+  <meta property="og:site_name" content="Qrko">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://qrko.net/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How Much Data Can a QR Code Hold? Capacity and Limits">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How much data fits in a QR code?", "description": "The real capacity of a QR code in digits, letters and bytes, why shorter content scans better, and practical limits for links, Wi-Fi, vCards and plain text.", "url": "https://qrko.net/guides/how-much-data-fits-in-a-qr-code", "mainEntityOfPage": "https://qrko.net/guides/how-much-data-fits-in-a-qr-code", "inLanguage": "en", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "image": "https://qrko.net/icon-512.png", "author": {"@type": "Person", "name": "Matúš Šturdík", "url": "https://qrko.net/about"}, "publisher": {"@type": "Organization", "name": "Qrko", "url": "https://qrko.net/", "logo": {"@type": "ImageObject", "url": "https://qrko.net/icon-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qrko.net/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://qrko.net/guides"}, {"@type": "ListItem", "position": 3, "name": "How much data fits in a QR code?", "item": "https://qrko.net/guides/how-much-data-fits-in-a-qr-code"}]}]}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261207">
+
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="36" height="36" alt="Qrko logo" decoding="async">
+        <span>
+          <span class="brand-name">Qrko</span>
+          <span class="brand-note">Free QR code generator</span>
+        </span>
+      </a>
+      <div class="masthead-right">
+      <nav aria-label="Generator">
+        <a href="/">Generator</a>
+        <a href="/guides" aria-current="page">Guides</a>
+        <a href="/barcodes">Barcodes</a>
+        <a href="/qr-reader">QR reader</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page shell">
+      <p class="guide-back"><a href="/guides">&larr; Back to guides</a></p>
+      <h1>How much data fits in a QR code?</h1>
+      <p class="hero-lead guide-lead">The theoretical maximum is several thousand characters. The practical maximum, for a code people can actually scan, is much lower.</p>
+      <p class="guide-meta">By <a href="/about#author">Matúš Šturdík</a> · Updated <time datetime="2026-12-07">7 December 2026</time></p>
+      <div class="prose">
+<p>QR codes come in 40 sizes, called <strong>versions</strong>. Version 1 is a grid of 21 × 21 modules (the small black and white squares). Every version adds four modules to each side, so version 2 is 25 × 25, version 10 is 57 × 57, and version 40, the largest, is 177 × 177. A generator automatically picks the smallest version that can hold your content at the chosen error correction level.</p>
+
+<h2>The theoretical maximum</h2>
+<p>A version 40 code at the lowest error correction level (L) can hold:</p>
+<table>
+<thead><tr><th>Encoding mode</th><th>Characters allowed</th><th>Maximum (version 40-L)</th></tr></thead>
+<tbody>
+<tr><td>Numeric</td><td>Digits 0–9</td><td>7,089 digits</td></tr>
+<tr><td>Alphanumeric</td><td>0–9, A–Z (upper case), space and $ % * + - . / :</td><td>4,296 characters</td></tr>
+<tr><td>Byte</td><td>Any text, including lower case and accents (as UTF-8)</td><td>2,953 bytes</td></tr>
+<tr><td>Kanji</td><td>Japanese Shift JIS characters</td><td>1,817 characters</td></tr>
+</tbody>
+</table>
+<p>Those numbers are real, but a 177 × 177 code is close to useless outside a lab. Printed at 5 cm wide, each module would be less than 0.3 mm across. Most phones will struggle to focus on that, and any speck of dust becomes a reading error.</p>
+
+<h2>Why the encoding mode matters</h2>
+<p>The modes exist because some content can be packed more tightly. Numeric mode stores three digits in 10 bits; alphanumeric mode stores two characters in 11 bits; byte mode needs 8 bits for every byte. Accented letters such as “é” or “š” take two bytes each in UTF-8, and many emoji take four.</p>
+<p>Practical consequences:</p>
+<ul>
+<li>A phone number stored as digits takes far less space than the same number written in words.</li>
+<li>A web address almost always ends up in byte mode, because it contains lower-case letters. Writing it in capitals could in theory allow alphanumeric mode, but many websites treat paths as case-sensitive, so only do this for the domain part, and only if you know what you are doing.</li>
+<li>Text in languages with many accented characters needs roughly twice the room of plain English text.</li>
+</ul>
+
+<h2>The practical limit for printed codes</h2>
+<p>For a code that should scan reliably from a phone at arm's length, a good target is <strong>version 1 to 6</strong> (21 × 21 up to 41 × 41 modules). At error correction level M that means roughly up to 100 bytes of content. Some real examples:</p>
+<table>
+<thead><tr><th>Content</th><th>Typical length</th><th>Resulting grid at level M</th></tr></thead>
+<tbody>
+<tr><td>Short link, e.g. https://example.com/menu</td><td>24 characters</td><td>25 × 25 (version 2)</td></tr>
+<tr><td>Link with tracking parameters</td><td>120 characters</td><td>45 × 45 (version 7)</td></tr>
+<tr><td>Wi-Fi login with a 16-character password</td><td>around 50 characters</td><td>33 × 33 (version 4)</td></tr>
+<tr><td>vCard with name, company, phone, email and website</td><td>around 180 characters</td><td>53 × 53 (version 9)</td></tr>
+<tr><td>A paragraph of plain text</td><td>500 characters</td><td>85 × 85 (version 17)</td></tr>
+</tbody>
+</table>
+<p>Exact versions vary a little with the generator and content, but the pattern holds: every extra character makes every module smaller.</p>
+
+<h2>How to keep a code small</h2>
+<h3>Shorten the link, not with a shortener but at the source</h3>
+<p>Strip tracking parameters you do not need, such as long <code>utm_</code> strings. Use a clean page address like <code>example.com/menu</code> instead of a deep link with IDs. A link shortener does make the code smaller, but it adds a third-party redirect that can expire or be blocked; that is effectively a dynamic QR code, with the risks explained in <a href="/guides/static-vs-dynamic-qr-codes">static vs dynamic QR codes</a>.</p>
+<h3>Leave out what nobody needs</h3>
+<p>On a vCard, a postal address and a second phone number can double the size of the code. If people mainly need to call or email you, include only that, and put the rest on your website. The <a href="/guides/vcard-qr-code-fields">guide to vCard QR code fields</a> shows which fields matter.</p>
+<h3>Use a lower error correction level when nothing covers the code</h3>
+<p>Level M is a good default; level H is only worth its extra size when a logo covers part of the code. See <a href="/guides/qr-code-error-correction-levels">error correction levels explained</a>.</p>
+<h3>Link to the content instead of embedding it</h3>
+<p>If you want to share a long text, a price list or a document, put it on a web page and encode the address. The code stays small, and you can correct the page later without reprinting anything.</p>
+
+<h2>What happens when content is too long</h2>
+<p>When content exceeds the capacity of version 40 at the chosen level, a generator simply cannot create the code and will show an error. Long before that point, the code becomes impractical: the scanner needs more time to lock on, works only at close range, and fails in poor light. If your preview looks like grey noise rather than a clear pattern of squares, the content is too long for comfortable scanning.</p>
+
+<h2>Quick reference</h2>
+<ul>
+<li>Under 50 characters: ideal, scans from a distance even at small sizes.</li>
+<li>50–150 characters: fine for flyers, cards and posters; print at 2.5 cm or larger.</li>
+<li>150–300 characters: workable on larger prints; test on an older phone.</li>
+<li>Over 300 characters: put the content on a web page and link to it instead.</li>
+</ul>
+<p>You can try this yourself in the <a href="/">QR code generator</a>: type a short link, then add a long tracking string and watch how much denser the pattern becomes.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is there a size limit for the link I put in a QR code?</h3>
+<p>The hard limit is 2,953 bytes at level L, far longer than any normal link. The practical limit is much lower: links under about 100 characters give a code that scans comfortably from print.</p>
+<h3>Do emoji work in a QR code?</h3>
+<p>Yes, in byte mode as UTF-8, but each emoji takes up to four bytes and some older scanner apps display them incorrectly. Use them sparingly.</p>
+<h3>Why does my code look different every time I change one letter?</h3>
+<p>The whole pattern is calculated from the content, including error correction and a mask chosen to avoid large blocks of one colour. A single changed character changes the data and so the entire pattern.</p>
+<h3>Can a QR code store an image or a file?</h3>
+<p>Not in a useful way. A small icon could technically fit, but phones would show it as gibberish. Put the file online and encode its address instead.</p>
+      </div>
+
+
+      <aside class="guide-more" aria-labelledby="more-how-much-data-fits-in-a-qr-code">
+        <h2 id="more-how-much-data-fits-in-a-qr-code">More guides</h2>
+        <ul>
+          <li><a href="/guides/wifi-qr-code-for-cafes">Wi-Fi QR code for a café or guest house</a></li>
+          <li><a href="/guides/qr-code-for-business-cards">QR code for business cards</a></li>
+          <li><a href="/guides/qr-codes-for-print">Preparing QR codes for print</a></li>
+          <li><a href="/guides/why-qr-codes-stop-working">Why a QR code is not working</a></li>
+          <li><a href="/guides/static-vs-dynamic-qr-codes">Static vs dynamic QR codes</a></li>
+          <li><a href="/guides/how-to-scan-a-qr-code">How to scan a QR code</a></li>
+          <li><a href="/guides/qr-code-scams-and-safety">QR code scams and how to spot them</a></li>
+          <li><a href="/guides">All guides &rarr;</a></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/logo.svg" width="36" height="36" alt="" decoding="async">
+            <span class="brand-name">Qrko</span>
+          </a>
+          <p>A simple, free tool for creating QR codes for links, text, Wi-Fi networks and business cards.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h2>Tool</h2>
+            <ul>
+              <li><a href="/">Generator</a></li>
+              <li><a href="/guides">Guides</a></li>
+              <li><a href="/barcodes">Barcodes</a></li>
+              <li><a href="/qr-reader">QR reader</a></li>
+              <li><a href="/#faq-title">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Project</h2>
+            <ul>
+              <li><a href="/about">About</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Legal</h2>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/cookies">Cookies</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> Qrko</span>
+        <span>Made in Slovakia</span>
+        <span class="site-version">v2.3</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/script.js?v=20261024" defer></script>
+  <script src="/banner.js?v=20261127" defer></script>
+  <script src="/analytics.js?v=20261024" defer></script>
+</body>
+</html>
